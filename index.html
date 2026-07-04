@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Portfolio — UX/UI Designer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --bg:#07070f;--bg-card:#0f0f1a;--bg-hover:#16162a;
+  --accent:#ff5c00;--accent-light:#ff7a2b;
+  --purple:#7c3aed;--blue:#2563eb;--text:#f0f0f8;
+  --text-muted:#8888aa;--text-dim:#44445a;
+  --border:#1e1e35;--border-hover:#2e2e4a;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);line-height:1.6;overflow-x:hidden;}
+
+/* MESH BG */
+.mesh-bg{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:0;
+  background:
+    radial-gradient(ellipse 60% 50% at 10% 20%,rgba(124,58,237,.13) 0%,transparent 60%),
+    radial-gradient(ellipse 50% 60% at 90% 10%,rgba(37,99,235,.11) 0%,transparent 60%),
+    radial-gradient(ellipse 40% 50% at 50% 90%,rgba(219,39,119,.09) 0%,transparent 60%),
+    radial-gradient(ellipse 35% 40% at 80% 70%,rgba(13,148,136,.08) 0%,transparent 60%),
+    radial-gradient(ellipse 30% 30% at 20% 80%,rgba(255,92,0,.07) 0%,transparent 60%);}
+.mesh-grid{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:0;
+  background-image:linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);
+  background-size:60px 60px;}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:200;display:flex;justify-content:space-between;align-items:center;padding:1.1rem 5%;background:rgba(7,7,15,.8);backdrop-filter:blur(16px);border-bottom:1px solid var(--border);transition:background .3s;}
+.nav-logo{font-family:'Syne',sans-serif;font-size:1.4rem;font-weight:800;color:var(--text);text-decoration:none;letter-spacing:-.5px;}
+.nav-logo span{color:var(--accent);}
+.nav-links{display:flex;gap:2rem;list-style:none;}
+.nav-links a{color:var(--text-muted);text-decoration:none;font-size:.9rem;font-weight:500;transition:color .2s;}
+.nav-links a:hover,.nav-links a.active{color:var(--accent);}
+.nav-cta{background:var(--accent);color:#fff!important;padding:.5rem 1.3rem;border-radius:6px;font-weight:600!important;}
+.nav-cta:hover{background:var(--accent-light);}
+.hamburger{display:none;cursor:pointer;flex-direction:column;gap:5px;}
+.hamburger span{display:block;width:22px;height:2px;background:var(--text);border-radius:2px;}
+.mobile-menu{display:none;position:fixed;top:64px;left:0;right:0;background:rgba(7,7,15,.97);backdrop-filter:blur(16px);border-bottom:1px solid var(--border);padding:1.5rem 5%;z-index:199;flex-direction:column;gap:1.2rem;}
+.mobile-menu.open{display:flex;}
+.mobile-menu a{color:var(--text-muted);text-decoration:none;font-size:1rem;}
+
+/* SECTIONS */
+section{padding:100px 5%;position:relative;z-index:1;}
+.section-max{max-width:1100px;margin:0 auto;}
+.section-label{color:var(--accent);font-size:.76rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;margin-bottom:.8rem;}
+.section-title{font-family:'Syne',sans-serif;font-size:clamp(2rem,4vw,3rem);font-weight:800;letter-spacing:-1px;line-height:1.1;margin-bottom:1.2rem;}
+.section-subtitle{color:var(--text-muted);font-size:1rem;max-width:500px;line-height:1.7;}
+
+/* BUTTONS */
+.btn-primary{background:var(--accent);color:#fff;padding:.85rem 2rem;border-radius:8px;text-decoration:none;font-weight:600;font-size:.95rem;transition:all .2s;border:none;cursor:pointer;display:inline-block;}
+.btn-primary:hover{background:var(--accent-light);transform:translateY(-2px);}
+.btn-outline{background:transparent;color:var(--text);padding:.85rem 2rem;border-radius:8px;text-decoration:none;font-weight:600;font-size:.95rem;border:1px solid var(--border-hover);transition:all .2s;cursor:pointer;display:inline-block;}
+.btn-outline:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-2px);}
+
+/* HERO */
+#hero{min-height:100vh;display:flex;align-items:center;padding:120px 5% 80px;}
+.hero-grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center;max-width:1100px;margin:0 auto;width:100%;}
+.hero-tag{display:inline-flex;align-items:center;gap:.5rem;background:rgba(255,92,0,.1);border:1px solid rgba(255,92,0,.3);color:var(--accent);padding:.4rem 1rem;border-radius:20px;font-size:.78rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;margin-bottom:1.5rem;}
+.hero-tag::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--accent);animation:blink 2s infinite;}
+@keyframes blink{0%,100%{opacity:1;}50%{opacity:.2;}}
+.hero-title{font-family:'Syne',sans-serif;font-size:clamp(2.5rem,5vw,4rem);font-weight:800;line-height:1.08;letter-spacing:-2px;margin-bottom:1.2rem;}
+.hero-title .grad{background:linear-gradient(135deg,#ff5c00,#7c3aed,#2563eb);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.hero-subtitle{font-size:1rem;color:var(--text-muted);max-width:420px;margin-bottom:2.5rem;line-height:1.75;}
+.hero-btns{display:flex;gap:1rem;flex-wrap:wrap;}
+.hero-stats{display:flex;gap:2.5rem;margin-top:2.5rem;padding-top:2rem;border-top:1px solid var(--border);}
+.stat-val{font-family:'Syne',sans-serif;font-size:2rem;font-weight:800;}
+.stat-val span{color:var(--accent);}
+.stat-label{font-size:.78rem;color:var(--text-muted);margin-top:2px;}
+.hero-visual{display:flex;justify-content:center;align-items:center;}
+.profile-frame{position:relative;width:340px;height:400px;border-radius:24px;}
+.profile-placeholder{width:100%;height:100%;border-radius:24px;background:var(--bg-card);border:1px solid var(--border);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1rem;}
+.profile-placeholder svg{opacity:.25;}
+.profile-placeholder p{color:var(--text-dim);font-size:.85rem;}
+.profile-badge{position:absolute;bottom:-16px;left:50%;transform:translateX(-50%);background:linear-gradient(135deg,#ff5c00,#7c3aed);color:#fff;padding:.6rem 1.5rem;border-radius:40px;font-size:.78rem;font-weight:700;white-space:nowrap;letter-spacing:.04em;}
+.orb{position:absolute;border-radius:50%;pointer-events:none;filter:blur(40px);opacity:.5;}
+.orb-1{width:160px;height:160px;background:#7c3aed;top:-40px;right:-50px;}
+.orb-2{width:120px;height:120px;background:#2563eb;bottom:20px;left:-50px;}
+.orb-3{width:80px;height:80px;background:#ff5c00;bottom:-20px;right:20px;}
+
+/* ABOUT */
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center;}
+.about-photo-wrap{position:relative;}
+.about-photo-placeholder{width:100%;aspect-ratio:4/5;background:var(--bg-card);border-radius:20px;border:1px solid var(--border);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.8rem;}
+.about-photo-placeholder p{color:var(--text-dim);font-size:.85rem;}
+.about-badge{position:absolute;bottom:-20px;right:-20px;background:linear-gradient(135deg,#7c3aed,#2563eb);color:#fff;padding:1rem 1.4rem;border-radius:16px;text-align:center;}
+.about-badge .num{font-family:'Syne',sans-serif;font-size:2rem;font-weight:800;}
+.about-badge p{font-size:.72rem;opacity:.85;margin-top:2px;}
+.about-text p{color:var(--text-muted);line-height:1.85;margin-bottom:1rem;}
+.about-text p strong{color:var(--text);}
+.skills-list{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1.8rem;}
+.skill-tag{background:var(--bg-card);border:1px solid var(--border);color:var(--text-muted);padding:.4rem .9rem;border-radius:20px;font-size:.8rem;transition:all .2s;cursor:default;}
+.skill-tag:hover{border-color:var(--purple);color:#a78bfa;background:rgba(124,58,237,.08);}
+
+/* PROJECTS */
+.projects-header{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:3rem;flex-wrap:wrap;gap:1rem;}
+.projects-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:1.5rem;}
+.project-card{background:var(--bg-card);border:1px solid var(--border);border-radius:18px;overflow:hidden;transition:border-color .3s,transform .3s;}
+.project-card:hover{border-color:var(--border-hover);transform:translateY(-4px);}
+.project-thumb-wrap{position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;cursor:pointer;}
+.project-thumb-wrap img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s ease;}
+.project-card:hover .project-thumb-wrap img{transform:scale(1.05);}
+.project-thumb-placeholder{width:100%;aspect-ratio:16/9;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.5rem;position:relative;overflow:hidden;cursor:pointer;}
+.thumb-num{position:absolute;bottom:-10px;right:12px;font-family:'Syne',sans-serif;font-size:5rem;font-weight:800;opacity:.06;line-height:1;user-select:none;}
+.thumb-icon-wrap{display:flex;flex-direction:column;align-items:center;gap:.5rem;position:relative;z-index:2;}
+.thumb-label{font-size:.68rem;color:var(--text-dim);}
+.view-overlay{position:absolute;inset:0;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity .25s;z-index:5;}
+.project-thumb-wrap:hover .view-overlay,.project-thumb-placeholder:hover .view-overlay{opacity:1;}
+.view-overlay span{color:#fff;font-size:.82rem;font-weight:600;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.3);padding:.5rem 1.2rem;border-radius:20px;backdrop-filter:blur(4px);}
+.project-info{padding:1.3rem;}
+.project-tags{display:flex;gap:.4rem;flex-wrap:wrap;margin-bottom:.7rem;}
+.ptag{font-size:.7rem;font-weight:600;padding:.2rem .65rem;border-radius:10px;text-transform:uppercase;letter-spacing:.05em;}
+.ptag-purple{background:rgba(124,58,237,.15);color:#a78bfa;}
+.ptag-blue{background:rgba(37,99,235,.15);color:#60a5fa;}
+.ptag-orange{background:rgba(249,115,22,.15);color:#fb923c;}
+.ptag-yellow{background:rgba(250,204,21,.12);color:#fde047;}
+.ptag-red{background:rgba(244,63,94,.15);color:#fb7185;}
+.ptag-teal{background:rgba(13,148,136,.15);color:#2dd4bf;}
+.project-name{font-family:'Syne',sans-serif;font-size:1.15rem;font-weight:700;margin-bottom:.45rem;color:var(--text);}
+.project-desc{font-size:.86rem;color:var(--text-muted);line-height:1.6;}
+.project-footer{display:flex;justify-content:space-between;align-items:center;margin-top:1.1rem;padding-top:1rem;border-top:1px solid var(--border);}
+.project-link{display:inline-flex;align-items:center;gap:.4rem;color:var(--accent);font-size:.82rem;font-weight:600;cursor:pointer;transition:gap .2s;}
+.project-link:hover{gap:.7rem;}
+.proj-tool{font-size:.72rem;color:var(--text-dim);}
+
+/* SKILLS */
+.tools-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem;margin-top:3rem;}
+.tool-card{background:var(--bg-card);border:1px solid var(--border);border-radius:14px;padding:1.4rem;transition:all .25s;}
+.tool-card:hover{border-color:var(--purple);background:rgba(124,58,237,.05);}
+.tool-icon{font-size:1.4rem;margin-bottom:.9rem;}
+.tool-name{font-weight:600;font-size:.95rem;margin-bottom:.3rem;}
+.tool-desc{font-size:.8rem;color:var(--text-muted);line-height:1.5;}
+
+/* CONTACT */
+.contact-wrap{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:start;}
+.contact-form{display:flex;flex-direction:column;gap:1.1rem;}
+.form-group{display:flex;flex-direction:column;gap:.45rem;}
+.form-group label{font-size:.83rem;font-weight:500;color:var(--text-muted);}
+.form-group input,.form-group textarea{background:var(--bg-card);border:1px solid var(--border);border-radius:10px;padding:.85rem 1rem;color:var(--text);font-family:'Inter',sans-serif;font-size:.92rem;outline:none;transition:border-color .2s;resize:none;}
+.form-group input:focus,.form-group textarea:focus{border-color:var(--purple);}
+.form-group textarea{min-height:130px;}
+.social-links{display:flex;flex-direction:column;gap:.9rem;margin-top:2.2rem;}
+.social-link{display:flex;align-items:center;gap:.9rem;color:var(--text-muted);text-decoration:none;padding:.9rem 1.1rem;background:var(--bg-card);border:1px solid var(--border);border-radius:12px;transition:all .2s;font-size:.88rem;}
+.social-link:hover{border-color:var(--purple);color:#a78bfa;}
+.social-icon{width:34px;height:34px;background:rgba(124,58,237,.1);border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+
+/* FOOTER */
+footer{border-top:1px solid var(--border);padding:2rem 5%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;position:relative;z-index:1;}
+footer p{font-size:.82rem;color:var(--text-dim);}
+.footer-logo{font-family:'Syne',sans-serif;font-weight:800;font-size:1.1rem;color:var(--text);text-decoration:none;}
+.footer-logo span{color:var(--accent);}
+
+/* PROJECT DETAIL MODAL */
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.92);z-index:1000;display:flex;align-items:center;justify-content:center;padding:1rem;opacity:0;pointer-events:none;transition:opacity .3s;}
+.modal-overlay.open{opacity:1;pointer-events:all;}
+.modal-box{background:var(--bg-card);border:1px solid var(--border-hover);border-radius:20px;max-width:780px;width:100%;max-height:90vh;overflow-y:auto;transform:scale(.92);transition:transform .3s;}
+.modal-overlay.open .modal-box{transform:scale(1);}
+.modal-img-area{width:100%;aspect-ratio:16/9;border-radius:16px 16px 0 0;overflow:hidden;background:var(--bg-hover);display:flex;align-items:center;justify-content:center;position:relative;}
+.modal-img-area img{width:100%;height:100%;object-fit:cover;display:block;}
+.modal-ph{display:flex;flex-direction:column;align-items:center;gap:.8rem;}
+.modal-ph p{color:var(--text-dim);font-size:.85rem;}
+.modal-upload-label{color:var(--accent);font-size:.8rem;cursor:pointer;border:1px solid rgba(255,92,0,.4);padding:.35rem .9rem;border-radius:20px;}
+.modal-body{padding:1.5rem 2rem 2rem;}
+.modal-close{position:absolute;top:1rem;right:1rem;width:36px;height:36px;border-radius:50%;background:rgba(0,0,0,.6);border:1px solid var(--border);color:#fff;font-size:1.1rem;cursor:pointer;display:flex;align-items:center;justify-content:center;z-index:10;transition:background .2s;}
+.modal-close:hover{background:rgba(255,92,0,.3);}
+.modal-tags{display:flex;gap:.4rem;flex-wrap:wrap;margin-bottom:.8rem;}
+.modal-title{font-family:'Syne',sans-serif;font-size:1.5rem;font-weight:800;margin-bottom:.7rem;}
+.modal-desc{color:var(--text-muted);font-size:.92rem;line-height:1.75;margin-bottom:1.2rem;}
+.modal-meta{display:flex;gap:1.5rem;flex-wrap:wrap;padding-top:1rem;border-top:1px solid var(--border);}
+.modal-meta-item{font-size:.82rem;}
+.modal-meta-item span{color:var(--text-dim);display:block;margin-bottom:2px;}
+.modal-meta-item strong{color:var(--text);}
+
+/* GALLERY MODAL */
+.gallery-modal{position:fixed;inset:0;background:rgba(0,0,0,.96);z-index:1001;opacity:0;pointer-events:none;transition:opacity .3s;overflow-y:auto;}
+.gallery-modal.open{opacity:1;pointer-events:all;}
+.gallery-inner{max-width:1100px;margin:0 auto;padding:2rem 5% 4rem;}
+.gallery-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:2.5rem;padding-top:1rem;}
+.gallery-title{font-family:'Syne',sans-serif;font-size:2rem;font-weight:800;}
+.gallery-count{color:var(--text-muted);font-size:.9rem;margin-top:.3rem;}
+.gallery-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:1.2rem;}
+.gallery-card{background:var(--bg-card);border:1px solid var(--border);border-radius:16px;overflow:hidden;cursor:pointer;transition:border-color .25s,transform .25s;}
+.gallery-card:hover{border-color:var(--border-hover);transform:translateY(-4px);}
+.gallery-thumb{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;}
+.gallery-thumb-ph{width:100%;aspect-ratio:16/9;display:flex;align-items:center;justify-content:center;background:var(--bg-hover);}
+.gallery-info{padding:1rem 1.1rem;}
+.gallery-name{font-family:'Syne',sans-serif;font-size:1rem;font-weight:700;margin-bottom:.3rem;}
+.gallery-sub{font-size:.78rem;color:var(--text-muted);}
+.gallery-upload-area{padding:.8rem 1.1rem;border-top:1px solid var(--border);display:flex;align-items:center;gap:.6rem;}
+.gallery-upload-btn{font-size:.73rem;color:var(--accent);cursor:pointer;border:1px solid rgba(255,92,0,.35);padding:.22rem .7rem;border-radius:12px;white-space:nowrap;transition:all .2s;}
+.gallery-upload-btn:hover{background:rgba(255,92,0,.1);}
+
+/* REVEAL */
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .6s ease,transform .6s ease;}
+.reveal.visible{opacity:1;transform:none;}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+  .hero-grid,.about-grid,.contact-wrap{grid-template-columns:1fr;gap:3rem;}
+  .hero-visual{order:-1;}
+  .profile-frame{width:260px;height:310px;}
+  .nav-links{display:none;}
+  .hamburger{display:flex;}
+  .about-badge{right:0;}
+}
+@media(max-width:600px){
+  section{padding:70px 5%;}
+  .hero-stats{gap:1.5rem;}
+  .projects-grid{grid-template-columns:1fr;}
+  .tools-grid{grid-template-columns:1fr 1fr;}
+  .modal-body{padding:1rem 1.2rem 1.5rem;}
+  .gallery-grid{grid-template-columns:1fr 1fr;}
+}
+</style>
+</head>
+<body>
+<div class="mesh-bg"></div>
+<div class="mesh-grid"></div>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a href="#hero" class="nav-logo">Port<span>.</span></a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#projects">Work</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#contact" class="nav-cta">Hire Me</a></li>
+  </ul>
+  <div class="hamburger" onclick="toggleMenu()"><span></span><span></span><span></span></div>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#about" onclick="closeMenu()">About</a>
+  <a href="#projects" onclick="closeMenu()">Work</a>
+  <a href="#skills" onclick="closeMenu()">Skills</a>
+  <a href="#contact" onclick="closeMenu()">Hire Me</a>
+</div>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-grid">
+    <div class="hero-content">
+      <div class="hero-tag">Open to opportunities</div>
+      <h1 class="hero-title">Designing<br/>Interfaces That<br/><span class="grad">Feel Right.</span></h1>
+      <p class="hero-subtitle">UX/UI Designer — building skills through personal projects, design practice, and continuous learning. Turning ideas into beautiful, functional experiences.</p>
+      <div class="hero-btns">
+        <a href="#projects" class="btn-primary">View My Work</a>
+        <a href="#contact" class="btn-outline">Get In Touch</a>
+      </div>
+      <div class="hero-stats">
+        <div><div class="stat-val">4<span>+</span></div><div class="stat-label">Projects Done</div></div>
+        <div><div class="stat-val">3<span>+</span></div><div class="stat-label">Years Learning</div></div>
+        <div><div class="stat-val">100<span>%</span></div><div class="stat-label">Passionate</div></div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="profile-frame" id="profileFrame">
+        <div class="orb orb-1"></div><div class="orb orb-2"></div><div class="orb orb-3"></div>
+        <div class="profile-placeholder" id="profilePlaceholder">
+          <svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="#555" stroke-width="1.2"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+          <p>Add your profile photo</p>
+          <label for="profileUpload" style="color:var(--accent);font-size:.8rem;cursor:pointer;border:1px solid var(--accent);padding:.3rem .9rem;border-radius:20px;">Upload Photo</label>
+          <input type="file" id="profileUpload" accept="image/*" style="display:none"/>
+        </div>
+        <div class="profile-badge">✦ UX/UI Designer</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-max">
+    <div class="about-grid">
+      <div class="about-photo-wrap reveal">
+        <div class="about-photo-placeholder" id="aboutPlaceholder">
+          <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#444" stroke-width="1.2" style="opacity:.3"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+          <p>Add your photo</p>
+          <label for="aboutUpload" style="color:var(--accent);font-size:.8rem;cursor:pointer;border:1px solid var(--accent);padding:.3rem .9rem;border-radius:20px;">Upload Photo</label>
+          <input type="file" id="aboutUpload" accept="image/*" style="display:none"/>
+        </div>
+       
+      </div>
+      <div class="about-text reveal">
+        <p class="section-label">About Me</p>
+        <h2 class="section-title">Designing with Purpose & Curiosity</h2>
+        <p>I'm a <strong>self-taught UX/UI Designer</strong> who discovered a passion for creating digital experiences that are both beautiful and intuitive. Every skill I have came from real practice and continuous learning.</p>
+        <p>I learn by doing: building personal projects like <strong>Prime</strong>,  <strong>Auto Hub</strong>, <strong>Donut</strong>, and <strong>Korean Food</strong> gave me hands-on experience with the full design process.</p>
+        <p>I believe anyone can grow through dedication and curiosity. I'm still on that journey, and I bring that energy into every project I design.</p>
+        <div class="skills-list">
+          <span class="skill-tag">Figma</span><span class="skill-tag">UX Research</span><span class="skill-tag">UI Design</span>
+          <span class="skill-tag">Prototyping</span><span class="skill-tag">Wireframing</span><span class="skill-tag">Design Systems</span>
+          <span class="skill-tag">Brand Identity</span><span class="skill-tag">Mobile-First</span><span class="skill-tag">Interaction Design</span><span class="skill-tag">Self-Learning</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-max">
+    <div class="projects-header reveal">
+      <div>
+        <p class="section-label">Selected Work</p>
+        <h2 class="section-title">Recent Projects</h2>
+      </div>
+      <button class="btn-outline" onclick="openGallery()">All Projects →</button>
+    </div>
+    <div class="projects-grid" id="projectsGrid"></div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-max">
+    <div class="reveal">
+      <p class="section-label">Toolkit</p>
+      <h2 class="section-title">Tools & Skills</h2>
+      <p class="section-subtitle">Everything I use to bring ideas from concept to polished product.</p>
+    </div>
+    <div class="tools-grid">
+      <div class="tool-card reveal"><div class="tool-icon">✦</div><div class="tool-name">Figma</div><div class="tool-desc">UI design, auto-layout, components, variables, and interactive prototyping.</div></div>
+      <div class="tool-card reveal"><div class="tool-icon">◈</div><div class="tool-name">UX Research</div><div class="tool-desc">User interviews, surveys, usability testing, and persona building.</div></div>
+      <div class="tool-card reveal"><div class="tool-icon">▣</div><div class="tool-name">Wireframing</div><div class="tool-desc">Low-fi to high-fi flows that clarify vision before any pixel is placed.</div></div>
+      <div class="tool-card reveal"><div class="tool-icon">◎</div><div class="tool-name">Brand Identity</div><div class="tool-desc">Logo, color systems, typography — cohesive visual language from scratch.</div></div>
+      <div class="tool-card reveal"><div class="tool-icon">⬡</div><div class="tool-name">Mobile-First Design</div><div class="tool-desc">Touch-friendly, responsive interfaces optimized for real device experiences.</div></div>
+      <div class="tool-card reveal"><div class="tool-icon">⊕</div><div class="tool-name">Micro-interactions</div><div class="tool-desc">Animations and transitions that make products feel alive and intuitive.</div></div>
+    </div>
+  </div>
+</section>
+
+
+   <!-- CONTACT -->
+<section id="contact">
+  <div class="section-max">
+    <div class="contact-wrap">
+      <div class="reveal">
+        <p class="section-label">Contact</p>
+        <h2 class="section-title">Let's Work Together</h2>
+        <p class="section-subtitle">Have a project in mind? I'd love to help bring it to life.</p>
+        <div class="social-links">
+          
+           <div class="info-item">
+             
+                <p>📞 012 82 86 95</p>
+            </div>
+
+            <div class="info-item">
+                
+                <p>📧 tunsreypich99@gmail.com</p>
+            </div>
+
+            <div class="info-item">
+                
+                <p>📍Phnom Penh, Cambodia</p>
+            </div>
+      
+      </div>
+    </div>
+  </div>
+</section>
+ 
+
+ 
+
+
+        
+ 
+
+<footer>
+  <a href="#hero" class="footer-logo">Port<span>.</span></a>
+  <p>© 2025 — Designed with passion.</p>
+  <p style="color:var(--accent);font-size:.8rem;">Open to Work</p>
+</footer>
+
+<!-- PROJECT DETAIL MODAL -->
+<div class="modal-overlay" id="projectModal" onclick="closeModalOutside(event)">
+  <div class="modal-box">
+    <div class="modal-img-area" id="modalImgArea">
+      <button class="modal-close" onclick="closeModal()">✕</button>
+      <div class="modal-ph" id="modalPh">
+        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#444" stroke-width="1.2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+        <p>No image yet</p>
+        <label class="modal-upload-label" id="modalUploadLabel">Add Project Image</label>
+        <input type="file" id="modalUploadInput" accept="image/*" style="display:none"/>
+      </div>
+    </div>
+    <div class="modal-body">
+      <div class="modal-tags" id="modalTags"></div>
+      <div class="modal-title" id="modalTitle"></div>
+      <div class="modal-desc" id="modalDesc"></div>
+      <div class="modal-meta" id="modalMeta"></div>
+    </div>
+  </div>
+</div>
+
+<!-- GALLERY MODAL -->
+<div class="gallery-modal" id="galleryModal">
+  <div class="gallery-inner">
+    <div class="gallery-header">
+      <div>
+        <div class="gallery-title">All Projects</div>
+        <div class="gallery-count" id="galleryCount"></div>
+      </div>
+      <button class="btn-outline" onclick="closeGallery()">✕ Close</button>
+    </div>
+    <div class="gallery-grid" id="galleryGrid"></div>
+  </div>
+</div>
+
+<script>
+/* ══════════════════════════════════
+   PROJECT DATA — 6 projects
+══════════════════════════════════ */
+const PROJECTS = [
+  {
+    id: 0, imgKey: 'p0',
+    name: 'Prime — Movie App',
+    sub: 'Movie Streaming App · Figma · Mobile',
+    tags: [['UX/UI','ptag-purple'],['Figma','ptag-purple'],['Mobile','ptag-blue']],
+    desc: 'Prime is a dark-themed mobile streaming app designed in Figma. A cinematic browsing experience — users can discover movies and shows quickly, with minimal taps to get to playback. Clear visual hierarchy, smooth navigation, and an immersive dark palette.',
+    meta: [['Tool','Figma'],['Type','Mobile App UI'],['Category','Entertainment'],['Status','Personal Project']],
+    ph: { bg:'#0a0a1a', numColor:'#111128', iconBg:'#1a1a3a', iconBorder:'#2a2a5a', iconStroke:'#6c63ff', label:'Movie Streaming App',
+      svg:'<polygon points="5 3 19 12 5 21 5 3"/>', name:'PRIME', nameColor:'#6c63ff' }
+  },
+  {
+    id: 1, imgKey: 'p1',
+    name: 'Donut — Food Sale App',
+    sub: 'Food & E-Commerce · Figma · Mobile',
+    tags: [['UI Design','ptag-orange'],['Figma','ptag-orange'],['E-Commerce','ptag-orange']],
+    desc: 'A warm, appetizing UI for a donut brand — enticing product display, smooth cart flow, and fast checkout. Buying food online should feel as good as eating it. Designed in Figma with interactive prototyping.',
+    meta: [['Tool','Figma'],['Type','Food & E-Commerce'],['Category','Mobile App'],['Status','Personal Project']],
+    ph: { bg:'#0f0a06', numColor:'#1a1006', iconBg:'#2a1200', iconBorder:'#3d1f00', iconStroke:'#f97316', label:'Food Sale App',
+      svg:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.5"/>', name:'DONUT', nameColor:'#f97316', iconRadius:'50%' }
+  },
+  {
+    id: 2, imgKey: 'p2',
+    name: 'Auto Hub — Car Sales',
+    sub: 'Brand Identity + Web Design · Figma',
+    tags: [['Brand','ptag-blue'],['Figma','ptag-blue'],['Web Design','ptag-blue']],
+    desc: 'Full brand identity + web UI for a premium car dealership — logo, color system, vehicle listing cards, filter system, and a bold homepage built to convert buyers.',
+    meta: [['Tool','Figma'],['Type','Brand + Web UI'],['Category','Automotive'],['Status','Personal Project']],
+    ph: { bg:'#060a10', numColor:'#0b1220', iconBg:'#0a1828', iconBorder:'#1a2e48', iconStroke:'#38bdf8', label:'Car Sales Platform',
+      svg:'<path d="M5 17H3a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h14l4 4v4a2 2 0 0 1-2 2h-2"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/>', name:'AUTO HUB', nameColor:'#38bdf8' }
+  },
+  {
+    id: 3, imgKey: 'p3',
+     name: 'Korean Food App',
+    sub: 'Korean Food & Delivery · Figma · Mobile',
+    tags: [['UI Design','ptag-red'],['Figma','ptag-red'],['Food ','ptag-red']],
+    desc: 'A bold, modern food ordering app for a Korean restaurant — vibrant visuals, easy menu browsing (bibimbap, tteokbokki, Korean BBQ), smooth cart management, and fast delivery checkout. Korean typography and warm red tones reinforce the authentic brand feel.',
+    meta: [['Tool','Figma'],['Type','Food & Delivery App'],['Category','Korean Restaurant'],['Status','Personal Project']],
+    ph: { bg:'#0d0608', numColor:'#1a080c', iconBg:'#2a0a12', iconBorder:'#4a1020', iconStroke:'#f43f5e', label:'Korean Food App',
+      svg:'<path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/><line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/>', name:' KOREAN  ', nameColor:'#c084fc' }
+  },
+ 
+  
+];
+
+const imgs = {}; // stores uploaded images: { p0: dataURL, ... }
+let curIdx = 0;
+
+/* ── BUILD PROJECT CARDS ── */
+function buildCards() {
+  const grid = document.getElementById('projectsGrid');
+  grid.innerHTML = PROJECTS.map(p => {
+    const ph = p.ph;
+    const r = ph.iconRadius || '14px';
+    const numStr = String(p.id + 1).padStart(2,'0');
+    return `
+    <div class="project-card reveal" id="card-${p.id}">
+      <div class="project-thumb-wrap" id="wrap-${p.id}" onclick="openModal(${p.id})">
+        <div class="project-thumb-placeholder" id="ph-${p.id}" style="background:${ph.bg};">
+          <span class="thumb-num" style="color:${ph.numColor};">${numStr}</span>
+          <div class="thumb-icon-wrap">
+            <div style="width:54px;height:54px;border-radius:${r};background:${ph.iconBg};border:1px solid ${ph.iconBorder};display:flex;align-items:center;justify-content:center;">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="${ph.iconStroke}" stroke-width="2">${ph.svg}</svg>
+            </div>
+            <span style="font-family:sans-serif;font-size:0.72rem;font-weight:700;color:${ph.nameColor};letter-spacing:0.1em;text-transform:uppercase;">${ph.name}</span>
+            <span class="thumb-label">${ph.label}</span>
+          </div>
+        </div>
+        <div class="view-overlay"><span>👁 View Project</span></div>
+      </div>
+      <div class="project-info">
+        <div class="project-tags">${p.tags.map(([t,c])=>`<span class="ptag ${c}">${t}</span>`).join('')}</div>
+        <div class="project-name">${p.name}</div>
+        <div class="project-desc">${p.desc.split('.')[0]}.</div>
+        <div class="project-footer">
+          <span class="project-link" onclick="openModal(${p.id})">View Details <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+          <span class="proj-tool">Figma</span>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+
+  // Re-apply reveal observer & tilt to new cards
+  document.querySelectorAll('.reveal').forEach(el => revealObs.observe(el));
+  document.querySelectorAll('.project-card').forEach(enableTilt);
+}
+
+/* ── MODAL ── */
+function openModal(idx) {
+  curIdx = idx;
+  const p = PROJECTS[idx];
+  const imgArea = document.getElementById('modalImgArea');
+  const ph = document.getElementById('modalPh');
+
+  document.getElementById('modalTitle').textContent = p.name;
+  document.getElementById('modalDesc').textContent = p.desc;
+  document.getElementById('modalTags').innerHTML = p.tags.map(([t,c])=>`<span class="ptag ${c}">${t}</span>`).join('');
+  document.getElementById('modalMeta').innerHTML = p.meta.map(([k,v])=>`<div class="modal-meta-item"><span>${k}</span><strong>${v}</strong></div>`).join('');
+
+  // Remove old image
+  imgArea.querySelectorAll('img.mimg').forEach(i=>i.remove());
+
+  if (imgs[p.imgKey]) {
+    ph.style.display = 'none';
+    const img = document.createElement('img');
+    img.src = imgs[p.imgKey]; img.className = 'mimg';
+    img.style.cssText = 'width:100%;height:100%;object-fit:cover;display:block;';
+    imgArea.appendChild(img);
+  } else {
+    ph.style.display = 'flex';
+  }
+
+  document.getElementById('projectModal').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeModal() {
+  document.getElementById('projectModal').classList.remove('open');
+  document.body.style.overflow = '';
+}
+function closeModalOutside(e) { if(e.target.id==='projectModal') closeModal(); }
+
+document.getElementById('modalUploadInput').addEventListener('change', function() {
+  const file = this.files[0]; if(!file) return;
+  const reader = new FileReader();
+  reader.onload = e => {
+    const p = PROJECTS[curIdx];
+    imgs[p.imgKey] = e.target.result;
+    // Update card thumbnail
+    const wrap = document.getElementById('wrap-'+p.id);
+    if(wrap) {
+      wrap.innerHTML = `<img src="${e.target.result}" style="width:100%;height:100%;object-fit:cover;display:block;"/><div class="view-overlay"><span>👁 View Project</span></div>`;
+      wrap.onclick = () => openModal(p.id);
+    }
+    // Show in modal
+    document.getElementById('modalPh').style.display = 'none';
+    document.getElementById('modalImgArea').querySelectorAll('img.mimg').forEach(i=>i.remove());
+    const img = document.createElement('img');
+    img.src = e.target.result; img.className = 'mimg';
+    img.style.cssText = 'width:100%;height:100%;object-fit:cover;display:block;';
+    document.getElementById('modalImgArea').appendChild(img);
+    this.value = '';
+  };
+  reader.readAsDataURL(file);
+});
+document.getElementById('modalUploadLabel').onclick = () => document.getElementById('modalUploadInput').click();
+
+/* ── GALLERY ── */
+function openGallery() {
+  const grid = document.getElementById('galleryGrid');
+  document.getElementById('galleryCount').textContent = PROJECTS.length + ' projects';
+  grid.innerHTML = PROJECTS.map(p => {
+    const src = imgs[p.imgKey];
+    const thumb = src
+      ? `<img class="gallery-thumb" src="${src}" alt="${p.name}"/>`
+      : `<div class="gallery-thumb-ph"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#333" stroke-width="1.2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg></div>`;
+    return `
+    <div class="gallery-card" onclick="closeGallery();setTimeout(()=>openModal(${p.id}),200)">
+      ${thumb}
+      <div class="gallery-info">
+        <div class="gallery-name">${p.name}</div>
+        <div class="gallery-sub">${p.sub}</div>
+      </div>
+      <div class="gallery-upload-area">
+        <span style="font-size:.72rem;color:var(--text-dim);">Image:</span>
+        <span class="gallery-upload-btn" onclick="event.stopPropagation();galleryUpload(${p.id})">${src?'✓ Change':'+ Add Image'}</span>
+      </div>
+    </div>`;
+  }).join('');
+  document.getElementById('galleryModal').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeGallery() {
+  document.getElementById('galleryModal').classList.remove('open');
+  document.body.style.overflow = '';
+}
+function galleryUpload(idx) {
+  curIdx = idx;
+  document.getElementById('modalUploadInput').click();
+}
+
+/* ── PROFILE / ABOUT UPLOAD ── */
+function setupUpload(inputId, targetId, isProfile) {
+  document.getElementById(inputId).addEventListener('change', function() {
+    const file = this.files[0]; if(!file) return;
+    const reader = new FileReader();
+    reader.onload = e => {
+      const wrap = document.getElementById(targetId);
+      if(!wrap) return;
+      if(isProfile) {
+        wrap.innerHTML = `<img src="${e.target.result}" style="width:100%;height:100%;object-fit:cover;border-radius:24px;display:block;"/>`;
+      } else {
+        wrap.style.cssText = `background:url(${e.target.result}) center/cover no-repeat;border-radius:20px;aspect-ratio:4/5;`;
+        wrap.innerHTML = '';
+      }
+    };
+    reader.readAsDataURL(file);
+  });
+}
+setupUpload('profileUpload','profilePlaceholder',true);
+setupUpload('aboutUpload','aboutPlaceholder',false);
+
+/* ── NAV ── */
+function toggleMenu(){ document.getElementById('mobileMenu').classList.toggle('open'); }
+function closeMenu(){ document.getElementById('mobileMenu').classList.remove('open'); }
+window.addEventListener('scroll',()=>{
+  document.getElementById('navbar').style.background = window.scrollY>50?'rgba(7,7,15,.97)':'rgba(7,7,15,.8)';
+  let cur='';
+  document.querySelectorAll('section[id]').forEach(s=>{ if(window.scrollY>=s.offsetTop-120) cur=s.id; });
+  document.querySelectorAll('.nav-links a').forEach(a=>{ a.classList.toggle('active',a.getAttribute('href')==='#'+cur); });
+});
+
+/* ── REVEAL ── */
+const revealObs = new IntersectionObserver((entries)=>{
+  entries.forEach((e,i)=>{ if(e.isIntersecting) setTimeout(()=>e.target.classList.add('visible'),i*60); });
+},{threshold:0.08});
+document.querySelectorAll('.reveal').forEach(el=>revealObs.observe(el));
+
+/* ── TILT ── */
+function enableTilt(el) {
+  if(!el) return;
+  const MAX=16, SCALE=1.04;
+  el.style.willChange='transform';
+  el.style.transformStyle='preserve-3d';
+  el.style.transition='transform 0.08s ease-out,box-shadow 0.08s ease-out';
+  let shine = el.querySelector('.tilt-shine');
+  if(!shine){
+    shine = document.createElement('div');
+    shine.className='tilt-shine';
+    shine.style.cssText='position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:10;background:radial-gradient(circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,.07) 0%,transparent 60%);';
+    el.style.position = el.style.position||'relative';
+    el.appendChild(shine);
+  }
+  function move(x,y){
+    const r=el.getBoundingClientRect();
+    const dx=(x-r.left-r.width/2)/(r.width/2);
+    const dy=(y-r.top-r.height/2)/(r.height/2);
+    el.style.transform=`perspective(700px) rotateX(${-dy*MAX}deg) rotateY(${dx*MAX}deg) scale(${SCALE})`;
+    el.style.boxShadow=`${-dx*MAX*1.2}px ${dy*MAX*1.2}px 40px rgba(124,58,237,.25)`;
+    shine.style.setProperty('--mx',((dx+1)/2*100).toFixed(1)+'%');
+    shine.style.setProperty('--my',((dy+1)/2*100).toFixed(1)+'%');
+  }
+  function reset(){
+    el.style.transition='transform .55s cubic-bezier(.22,1,.36,1),box-shadow .5s ease';
+    el.style.transform='perspective(700px) rotateX(0deg) rotateY(0deg) scale(1)';
+    el.style.boxShadow='none';
+    shine.style.setProperty('--mx','50%'); shine.style.setProperty('--my','50%');
+    setTimeout(()=>{ el.style.transition='transform 0.08s ease-out,box-shadow 0.08s ease-out'; },560);
+  }
+  el.addEventListener('mousemove',e=>move(e.clientX,e.clientY));
+  el.addEventListener('mouseleave',reset);
+  el.addEventListener('touchmove',e=>{e.preventDefault();move(e.touches[0].clientX,e.touches[0].clientY);},{passive:false});
+  el.addEventListener('touchend',reset);
+  el.addEventListener('touchcancel',reset);
+}
+enableTilt(document.getElementById('profileFrame'));
+enableTilt(document.querySelector('.about-photo-wrap'));
+
+/* ── FORM ── */
+function handleSend(){ alert("Message sent! I'll be in touch soon."); }
+
+/* ── ESC KEY ── */
+document.addEventListener('keydown',e=>{ if(e.key==='Escape'){closeModal();closeGallery();} });
+
+/* ── INIT ── */
+buildCards();
+</script>
+</body>
+</html>
